@@ -2,9 +2,14 @@ import { createHttpClient } from "@react-workshop/http-client";
 
 export type Product = {
   id: number;
-  title: string;
-  description: string;
+  title?: string;
+  name?: string;
+  slug?: string;
+  description?: string;
+  shortDescription?: string;
   price: number;
+  originalPrice?: number;
+  badge?: string;
   discountPercentage?: number;
   rating?: number;
   stock?: number;
@@ -15,10 +20,11 @@ export type Product = {
 };
 
 export type ProductsResponse = {
-  products: Product[];
+  products?: Product[];
+  items?: Product[];
   total: number;
-  skip: number;
-  limit: number;
+  skip?: number;
+  limit?: number;
 };
 
 export type Category = {
@@ -26,9 +32,12 @@ export type Category = {
   name: string;
   slug?: string;
   url?: string;
+  productCount?: number;
 };
 
-export type CategoriesResponse = Category[];
+export type CategoriesResponse = {
+  items?: Category[];
+};
 
 export type CompareResponse = {
   products: Product[];
@@ -51,30 +60,36 @@ export type PostsResponse = {
 };
 
 export type CartItem = {
-  id: number;
+  id?: number | string;
   productId: number;
-  title: string;
+  title?: string;
+  name?: string;
   price: number;
   quantity: number;
-  total: number;
+  subtotal?: number;
+  total?: number;
   discountPercentage?: number;
   discountedTotal?: number;
+  image?: string;
   thumbnail?: string;
 };
 
 export type Cart = {
-  id: number;
-  userId: number;
+  id?: number;
+  userId?: number;
+  items?: CartItem[];
+  products?: CartItem[];
+  subtotal?: number;
+  shipping?: number;
+  tax?: number;
+  discount?: number;
   total: number;
-  discountedTotal: number;
-  totalProducts: number;
-  totalQuantity: number;
-  products: CartItem[];
+  discountedTotal?: number;
+  totalProducts?: number;
+  totalQuantity?: number;
 };
 
-export type CartResponse = {
-  cart: Cart;
-};
+export type CartResponse = Cart | { cart: Cart };
 
 export type AddCartRequest = {
   userId: number;
@@ -215,8 +230,10 @@ export function submitContact(data: ContactRequest) {
 export async function getTodos() {
   const response = await getProducts({ limit: 5 });
 
-  return response.products.map((product) => ({
+  const productItems = response.products ?? response.items ?? [];
+
+  return productItems.map((product) => ({
     id: product.id,
-    title: product.title,
+    title: product.title ?? product.name ?? "Untitled product",
   }));
 }
