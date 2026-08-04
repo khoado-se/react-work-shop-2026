@@ -1,11 +1,16 @@
-import { PagePlaceholder } from "./page-placeholder";
+import { PageHero } from "../components/page-hero";
+import { CheckoutForm } from "../features/checkout/components/checkout-form";
 
 export function CheckoutPage() {
   return (
-    <PagePlaceholder
-      description="Billing form, order summary, and payment selection will be implemented in phase 2."
-      heroImageSrc="/images/common/common-06.png"
-      title="Checkout"
-    />
+    <>
+      <PageHero backgroundImageSrc="/images/common/common-06.png" title="Checkout" />
+
+      <section className="py-16">
+        <div className="mx-auto w-[min(1240px,calc(100%-32px))]">
+          <CheckoutForm />
+        </div>
+      </section>
+    </>
   );
 }
