@@ -20,20 +20,22 @@ function getNavClassName(isActive: boolean) {
 export function Header() {
   return (
     <header className="bg-white">
-      <nav className="mx-auto flex min-h-[100px] w-[min(1240px,calc(100%-32px))] items-center justify-between gap-6">
+      <nav className="mx-auto flex min-h-[100px] w-[min(1286px,calc(100%-32px))] items-center justify-between gap-6">
         <NavLink
-          className="flex shrink-0 items-center gap-2 text-[34px] font-bold leading-none"
+          className="flex shrink-0 items-center gap-[5px] leading-none"
           to="/"
         >
           <img
             alt="Furniro logo"
-            className="h-9 w-9 object-contain"
+            className="h-8 w-[50px] object-contain"
             src="/images/common/common-01.png"
           />
-          Furniro
+          <span className="font-['Montserrat','Poppins',sans-serif] text-[34px] font-bold">
+            Furniro
+          </span>
         </NavLink>
 
-        <div className="hidden items-center gap-[72px] text-base font-medium lg:flex">
+        <div className="hidden items-center gap-[66px] text-base font-medium lg:flex">
           {navigationLinks.map((item) => (
             <NavLink
               className={({ isActive }) => getNavClassName(isActive)}
@@ -46,7 +48,7 @@ export function Header() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3 text-black sm:gap-6">
+        <div className="flex items-center gap-1 text-black sm:gap-3">
           <button
             aria-label="Account"
             className="grid h-10 w-10 place-items-center hover:text-[#b88e2f]"

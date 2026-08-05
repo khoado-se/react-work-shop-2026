@@ -22,6 +22,7 @@ export type ShopProduct = {
   price: number;
   originalPrice?: number;
   badge?: string;
+  badgeType?: "discount" | "new";
   rating?: number;
   description?: string;
   thumbnail?: string;

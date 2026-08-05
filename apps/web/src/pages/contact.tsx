@@ -1,4 +1,6 @@
+import { FeatureStrip } from "../components/feature-strip";
 import { PageHero } from "../components/page-hero";
+import { ContactInfoPanel } from "../features/contact/components/contact-info-panel";
 import { ContactForm } from "../features/contact/components/contact-form";
 import type { ContactInfoBlock } from "../features/contact/types";
 
@@ -36,25 +38,14 @@ export function ContactPage() {
           </div>
 
           <div className="grid gap-14 lg:grid-cols-[393px_1fr]">
-            <aside className="grid content-start gap-10 px-8">
-              {contactInfoBlocks.map((block) => (
-                <div key={block.title}>
-                  <h3 className="text-2xl font-medium">{block.title}</h3>
-                  <p className="mt-2">
-                    {block.content.map((line) => (
-                      <span className="block" key={line}>
-                        {line}
-                      </span>
-                    ))}
-                  </p>
-                </div>
-              ))}
-            </aside>
+            <ContactInfoPanel blocks={contactInfoBlocks} />
 
             <ContactForm />
           </div>
         </div>
       </section>
+
+      <FeatureStrip />
     </>
   );
 }

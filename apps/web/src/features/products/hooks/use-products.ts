@@ -56,18 +56,49 @@ export function useProducts(filters: ProductFilters) {
 function normalizeProducts(response?: ProductsResponse): ShopProduct[] {
   const products = response?.products ?? response?.items ?? [];
 
-  return products.map((product) => ({
-    id: product.id,
-    slug: product.slug,
-    title: product.title ?? product.name ?? `Product ${product.id}`,
-    category: product.category ?? "uncategorized",
-    price: product.price,
-    originalPrice: product.originalPrice,
-    badge: product.badge,
-    rating: product.rating,
-    description: product.description ?? product.shortDescription,
-    thumbnail: product.thumbnail ?? product.images?.[0],
-  }));
+  return products.map((product) => {
+    const normalizedBadge = deriveProductBadge(product.price, product.originalPrice, product.badge);
+
+    return {
+      id: product.id,
+      slug: product.slug,
+      title: product.title ?? product.name ?? `Product ${product.id}`,
+      category: product.category ?? "uncategorized",
+      price: product.price,
+      originalPrice: product.originalPrice,
+      badge: normalizedBadge?.label,
+      badgeType: normalizedBadge?.type,
+      rating: product.rating,
+      description: product.description ?? product.shortDescription,
+      thumbnail: product.thumbnail ?? product.images?.[0],
+    };
+  });
+}
+
+function deriveProductBadge(
+  price: number,
+  originalPrice?: number,
+  fallbackBadge?: string,
+): { label: string; type: "discount" | "new" } | undefined {
+  if (typeof originalPrice === "number" && originalPrice > price && originalPrice > 0) {
+    const percentage = Math.round(((originalPrice - price) / originalPrice) * 100);
+
+    if (percentage > 0) {
+      return {
+        label: `-${percentage}%`,
+        type: "discount",
+      };
+    }
+  }
+
+  if (typeof fallbackBadge === "string" && fallbackBadge.trim().toLowerCase() === "new") {
+    return {
+      label: "New",
+      type: "new",
+    };
+  }
+
+  return undefined;
 }
 
 function normalizeCategories(response?: CategoriesResponse): ShopCategory[] {

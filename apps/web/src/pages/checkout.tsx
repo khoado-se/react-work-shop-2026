@@ -1,3 +1,4 @@
+import { FeatureStrip } from "../components/feature-strip";
 import { PageHero } from "../components/page-hero";
 import { CheckoutForm } from "../features/checkout/components/checkout-form";
 
@@ -11,6 +12,8 @@ export function CheckoutPage() {
           <CheckoutForm />
         </div>
       </section>
+
+      <FeatureStrip />
     </>
   );
 }

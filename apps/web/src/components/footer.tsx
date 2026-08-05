@@ -12,7 +12,7 @@ const helpLinks = ["Payment Options", "Returns", "Privacy Policies"] as const;
 export function Footer() {
   return (
     <footer className="border-t border-[#d9d9d9] bg-white pt-12">
-      <div className="mx-auto grid w-[min(1240px,calc(100%-32px))] gap-10 pb-12 lg:grid-cols-[2fr_1fr_1fr_2fr]">
+      <div className="mx-auto grid w-[min(1240px,calc(100%-32px))] gap-10 pb-12 md:gap-14 lg:grid-cols-[2fr_1fr_1fr_2fr]">
         <div>
           <h2 className="mb-12 text-2xl font-bold">Furniro.</h2>
           <p className="max-w-[285px] text-[#898989]">
@@ -22,7 +22,7 @@ export function Footer() {
 
         <div>
           <h3 className="mb-10 text-[#898989]">Links</h3>
-          <div className="grid gap-9 font-medium">
+          <div className="grid gap-9 text-base font-medium">
             {siteLinks.map((link) => (
               <NavLink key={link.to} to={link.to}>
                 {link.label}
@@ -33,7 +33,7 @@ export function Footer() {
 
         <div>
           <h3 className="mb-10 text-[#898989]">Help</h3>
-          <div className="grid gap-9 font-medium">
+          <div className="grid gap-9 text-base font-medium">
             {helpLinks.map((link) => (
               <a href="#" key={link}>
                 {link}
@@ -58,8 +58,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto w-[min(1240px,calc(100%-32px))] border-t border-[#d9d9d9] py-9 text-sm">
-        2026 Furniro. All rights reserved
+      <div className="mx-auto w-[min(1240px,calc(100%-32px))] border-t border-[#d9d9d9] py-9 text-base">
+        2023 furino. All rights reserved
       </div>
     </footer>
   );
