@@ -31,7 +31,7 @@ describe("ProductMediaGallery", () => {
       />,
     );
 
-    await user.click(screen.getAllByRole("button")[1]);
+    await user.click(screen.getAllByRole("button")[1]!);
 
     expect(onSelectImage).toHaveBeenCalledWith("/images/home/home-02.png");
   });
